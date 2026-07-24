@@ -11,7 +11,7 @@ This release contains the first working Main Program for the **3GPP ETSI IPR Sub
 ## Quality attributes
 
 - **Inclusivity:** The UI demonstrates all eight Inclusivity Heuristics.
-- **Accuracy / Data Integrity:** Required columns are validated, filters are read-only, values are displayed without mutation, and missing values appear as “Not provided.”
+- **Accuracy / Data Integrity:** Required columns are validated; a 20-record fixture and first 10 detail identifiers are test-checked; filters are read-only; values are displayed without mutation; and missing values appear as “Not provided.”
 - **Responsiveness:** The UI displays measured load/filter times and is designed for datasets of up to 1,000 records.
 
 ## Run
@@ -20,4 +20,4 @@ This release contains the first working Main Program for the **3GPP ETSI IPR Sub
 python3 app.py
 ```
 
-No third-party Python packages are required.
+No third-party Python packages are required. Nine automated tests are included.
