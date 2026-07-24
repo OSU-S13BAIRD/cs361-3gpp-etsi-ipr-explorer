@@ -36,7 +36,7 @@ bash run_app.sh
 python3 -m unittest discover -s tests -v
 ```
 
-The tests validate the sample schema and record count, preserve known source values, verify expected filter counts, exercise a 1,000-record responsiveness check, and confirm the local server serves the application and sample CSV.
+Nine automated tests validate the sample schema and count, preserve known source values, verify the exact 20-record fixture and first 10 detail identifiers, check expected filter counts, exercise a 1,000-record responsiveness check, and confirm the local server serves the application and sample CSV.
 
 ## Use a local CSV
 
@@ -53,7 +53,7 @@ CSV files are processed locally in the browser and are not uploaded by the appli
 
 - [`docs/RUBRIC_TRACEABILITY.md`](docs/RUBRIC_TRACEABILITY.md) maps the implementation to each milestone requirement.
 - [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md) provides a rubric-ordered script designed to stay below five minutes.
-- [`docs/SETUP_AND_SUBMISSION.md`](docs/SETUP_AND_SUBMISSION.md) gives the exact run, test, release, recording, and submission steps.
+- [`docs/SETUP_AND_SUBMISSION.md`](docs/SETUP_AND_SUBMISSION.md) gives exact run, test, release, recording, and submission steps.
 - [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) supplies the GitHub release notes.
 
 ## Create the Milestone #1 release
