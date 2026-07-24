@@ -1,0 +1,21 @@
+IPRD_REFERENCE,COMP_LEGAL_NAME,STANDARD,SPECIFICATION,PROJECT,DECLARATION_TYPE,3GPP_GENERATION,DECLARATION_DATE,PATENT_REFERENCE,LICENSING_COMMITMENT,STATUS,NOTES,SOURCE_CATEGORY
+IPR-2026-001,Nokia Solutions and Networks Oy,5G NR,TS 38.331,3GPP RAN,Specific,5G,2026-01-12,EP1234567,FRAND,Active,RRC protocol declaration,ISLD
+IPR-2026-002,Ericsson AB,5G NR,TS 38.214,3GPP RAN,Specific,5G,2026-01-18,US9876543,FRAND,Active,Physical layer procedures,ISLD
+IPR-2026-003,Qualcomm Incorporated,5G NR,TS 38.212,3GPP RAN,Specific,5G,2026-02-03,WO2026001001,FRAND,Active,Channel coding,ISLD
+IPR-2026-004,Samsung Electronics Co. Ltd.,5G Core,TS 23.501,3GPP SA,Specific,5G,2026-02-10,KR2026002451,FRAND,Active,System architecture declaration,ISLD
+IPR-2026-005,Huawei Technologies Co. Ltd.,LTE,TS 36.331,3GPP RAN,Specific,4G,2026-02-18,CN116600001,FRAND,Active,LTE RRC protocol,ISLD
+IPR-2026-006,InterDigital Patent Holdings Inc.,LTE Advanced,TS 36.213,3GPP RAN,Specific,4G,2026-03-01,US11223344,FRAND,Active,Physical layer control,ISLD
+IPR-2026-007,Nokia Solutions and Networks Oy,IMS,TS 24.229,3GPP CT,General,4G,2026-03-11,,FRAND,Active,General IMS declaration,GD
+IPR-2026-008,Ericsson AB,UMTS,TS 25.331,3GPP RAN,Specific,3G,2026-03-24,EP7654321,FRAND,Active,UMTS RRC declaration,ISLD
+IPR-2026-009,Qualcomm Incorporated,NR Positioning,TS 38.305,3GPP RAN,Specific,5G,2026-04-02,US2026007788,FRAND,Active,Positioning services,ISLD
+IPR-2026-010,Apple Inc.,5G Device Services,TS 24.501,3GPP CT,General,5G,2026-04-14,,FRAND,Under review,General device services declaration,GD
+IPR-2026-011,Huawei Technologies Co. Ltd.,5G Security,TS 33.501,3GPP SA,Specific,5G,2026-04-27,CN116600222,FRAND,Active,Security architecture,ISLD
+IPR-2026-012,Samsung Electronics Co. Ltd.,6G Study,TR 38.860,3GPP RAN,General,6G,2026-05-03,,To be determined,Study,Early study declaration,GD
+IPR-2026-013,Nokia Solutions and Networks Oy,6G Architecture,TR 23.700,3GPP SA,General,6G,2026-05-19,,To be determined,Study,Architecture study,GD
+IPR-2026-014,Ericsson AB,IoT Narrowband,TS 36.300,3GPP RAN,General,4G,2026-05-29,,FRAND,Active,NB-IoT overview declaration,GD
+IPR-2026-015,Qualcomm Incorporated,5G Multimedia,TS 26.501,3GPP SA,Specific,5G,2026-06-07,WO2026009911,FRAND,Active,Media streaming declaration,ISLD
+IPR-2026-016,ZTE Corporation,5G NR,TS 38.321,3GPP RAN,Specific,5G,2026-06-15,CN116601616,FRAND,Active,Medium access control declaration,ISLD
+IPR-2026-017,Cisco Systems Inc.,IMS,TS 24.229,3GPP CT,General,4G,2026-06-19,,FRAND,Active,IMS session control declaration,GD
+IPR-2026-018,Panasonic Mobile Communications,5G NR,TS 38.300,3GPP RAN,General,5G,2026-06-23,,FRAND,Active,NR architecture overview,GD
+IPR-2026-019,LG Electronics Inc.,5G NR,TS 38.413,3GPP RAN,Specific,5G,2026-06-28,KR2026001919,FRAND,Active,NG-RAN signaling declaration,ISLD
+IPR-2026-020,NEC Corporation,6G Study,TR 23.799,3GPP SA,General,6G,2026-07-01,,To be determined,Study,Future architecture study,GD
