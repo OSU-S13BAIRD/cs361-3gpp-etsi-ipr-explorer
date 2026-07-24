@@ -18,14 +18,14 @@ Before recording, open three windows or tabs: the running application, a Termina
 
 1. Select **Use Sample Data** and pause on the `15 records loaded` message.
 2. Select **Back to Import**.
-3. Choose `data/sample_declarations.csv`, select **Load File**, and show the replacement warning.
+3. Choose `data/test_20_records.csv`, select **Load File**, and show the replacement warning.
 4. Select **Cancel** and point to the message that the current dataset remains loaded.
-5. Select **Load File** again, choose **Replace Dataset**, and show that the valid file loads and opens Search Results.
-6. Return to Import, choose `data/invalid_missing_required.csv`, select **Load File**, confirm replacement, and show the missing-required-field error while the previous dataset remains available.
+5. Select **Load File** again, choose **Replace Dataset**, and show that the valid 20-record file loads and opens Search Results.
+6. Return to Import, choose `data/invalid_missing_required.csv`, select **Load File**, confirm replacement, and show the missing-required-field error. Select **Return to Current Results** and show that the 20-record dataset is still loaded.
 
 **Say:**
 
-> User Story 1 is Import ETSI Export File. Given no dataset is loaded, when I select Use Sample Data, then 15 records load and the count is displayed. Given I select a valid CSV with IPRD_REFERENCE and COMP_LEGAL_NAME, when I select Load File, then the file is validated and Search Results opens. Given data is already loaded, attempting replacement produces this warning and Cancel keeps the current data. Given a file is missing required fields, loading it produces a plain-language error and does not replace the previous dataset.
+> User Story 1 is Import ETSI Export File. Given no dataset is loaded, when I select Use Sample Data, then 15 records load and the count is displayed. Given I select the valid 20-record CSV with IPRD_REFERENCE and COMP_LEGAL_NAME, when I select Load File, then the file is validated, all 20 records load, and Search Results opens. Given data is already loaded, attempting replacement produces this warning and Cancel keeps the current data. Given a file is missing required fields, loading it produces a plain-language error and does not replace the previous dataset.
 
 ### US4 — Search and Filter Declarations (0:55–1:22)
 
@@ -33,12 +33,12 @@ Before recording, open three windows or tabs: the running application, a Termina
 
 1. Search for `Nokia` and point to the matching rows and result count.
 2. Set **Declaration type** to `Specific` and **3GPP generation** to `5G`; select **Apply Filters**.
-3. Select **Clear Filters** and show that all 15 records return.
+3. Select **Clear Filters** and show that all 20 records return.
 4. Search for `zzzz-no-match`, show **No results found**, then select **Browse All Records**.
 
 **Say:**
 
-> User Story 2 is Search and Filter Declarations. Given data is loaded, when I search for Nokia, only supported-field matches and their count are shown. When I apply the Specific and 5G filters, only rows matching both remain. Clear Filters restores the full 15-record dataset. A search with no matches displays a No Results message with Clear Filters and Browse All recovery choices.
+> User Story 2 is Search and Filter Declarations. Given data is loaded, when I search for Nokia, only supported-field matches and their count are shown. When I apply the Specific and 5G filters, only rows matching both remain. Clear Filters restores the full 20-record dataset. A search with no matches displays a No Results message with Clear Filters and Browse All recovery choices.
 
 ### US6 — View Declaration Details (1:22–1:48)
 
@@ -122,9 +122,9 @@ Before recording, open three windows or tabs: the running application, a Termina
 
 ### Accuracy / Data Integrity
 
-**Show:** The Terminal with `python3 -m unittest discover -s tests -v` showing seven passing tests, then the invalid-file error and a Not provided field if still visible.
+**Show:** The Terminal with `python3 -m unittest discover -s tests -v` showing nine passing tests, then the invalid-file error and a Not provided field if still visible.
 
-> My Accuracy and Data Integrity requirement is that required fields are validated before replacement, source values are preserved, known filter counts are testable, filtering is read-only, and missing data appears as Not provided. All seven automated tests pass, and the UI demonstrations show both rejected invalid input and safe missing-value handling.
+> My Accuracy and Data Integrity requirement is that required fields are validated before replacement, source values are preserved, known filter counts are testable, filtering is read-only, and missing data appears as Not provided. All nine automated tests pass, and the UI demonstrations show both rejected invalid input and safe missing-value handling.
 
 ### Responsiveness
 
