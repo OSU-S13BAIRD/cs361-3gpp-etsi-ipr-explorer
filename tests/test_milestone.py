@@ -11,6 +11,7 @@ import app
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_PATH = ROOT / "data" / "sample_declarations.csv"
+TEST20_PATH = ROOT / "data" / "test_20_records.csv"
 
 
 class SampleDataTests(unittest.TestCase):
@@ -45,6 +46,28 @@ class SampleDataTests(unittest.TestCase):
         ]
         self.assertEqual(8, len(five_g))
         self.assertEqual(7, len(specific_five_g))
+
+    def test_twenty_record_fixture_preserves_source_fields(self) -> None:
+        with TEST20_PATH.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(20, len(rows))
+        self.assertEqual("IPR-2026-001", rows[0]["IPRD_REFERENCE"])
+        self.assertEqual("Nokia Solutions and Networks Oy", rows[0]["COMP_LEGAL_NAME"])
+        self.assertEqual("TS 38.331", rows[0]["SPECIFICATION"])
+        self.assertEqual("5G", rows[0]["3GPP_GENERATION"])
+        self.assertEqual("IPR-2026-020", rows[-1]["IPRD_REFERENCE"])
+        self.assertEqual("NEC Corporation", rows[-1]["COMP_LEGAL_NAME"])
+
+    def test_first_ten_detail_identifiers_are_complete_and_unique(self) -> None:
+        first_ten = self.rows[:10]
+        references = [row["IPRD_REFERENCE"] for row in first_ten]
+        self.assertEqual(10, len(first_ten))
+        self.assertEqual(10, len(set(references)))
+        for row in first_ten:
+            self.assertTrue(row["IPRD_REFERENCE"])
+            self.assertTrue(row["COMP_LEGAL_NAME"])
+            self.assertTrue(row["SPECIFICATION"])
+            self.assertTrue(row["3GPP_GENERATION"])
 
     def test_filtering_one_thousand_records_is_under_one_second(self) -> None:
         synthetic = [self.rows[index % len(self.rows)] for index in range(1000)]
