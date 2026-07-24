@@ -60,7 +60,8 @@ function cacheElements() {
     "emptyClearButton", "browseAllButton", "resultsTableWrapper", "resultsBody",
     "datasetSummary", "backToResultsButton", "breadcrumbImport", "breadcrumbResults",
     "breadcrumbCurrent", "detailHeading", "coreDetails", "advancedDetailGrid", "advancedDetails",
-    "confirmDialog", "confirmReplaceButton", "cancelReplaceButton", "main-content"
+    "confirmDialog", "confirmReplaceButton", "cancelReplaceButton", "resumeSearchRow",
+    "resumeSearchButton", "main-content"
   ];
   ids.forEach((id) => { elements[id] = document.getElementById(id); });
 }
@@ -71,6 +72,7 @@ function bindEvents() {
   elements.sampleButton.addEventListener("click", () => requestDatasetReplacement(loadSampleData));
   elements.loadFileButton.addEventListener("click", () => requestDatasetReplacement(loadSelectedFile));
   elements.backToImportButton.addEventListener("click", () => showView("import"));
+  elements.resumeSearchButton.addEventListener("click", () => showView("search"));
   elements.filterForm.addEventListener("submit", (event) => {
     event.preventDefault();
     applyFiltersFromControls(true);
@@ -272,6 +274,7 @@ function finishDatasetLoad(records, sourceName, started) {
   syncControlsFromFilters();
   updateUndoButton();
   setImportStatus(`${records.length.toLocaleString()} records loaded from ${sourceName} in ${formatMilliseconds(elapsed)}.`);
+  elements.resumeSearchRow.hidden = false;
   elements.datasetSummary.textContent = `${records.length.toLocaleString()} records loaded from ${sourceName}. Required source fields were validated before the dataset replaced any previous data.`;
   renderResults(elapsed);
   showView("search");
