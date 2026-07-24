@@ -7,9 +7,9 @@
 **Acceptance criteria demonstrated**
 
 1. From the Import view, **Use Sample Data** loads 15 records and shows the count.
-2. A valid CSV containing `IPRD_REFERENCE` and `COMP_LEGAL_NAME` loads and opens the Search view.
+2. The included `data/test_20_records.csv` contains `IPRD_REFERENCE` and `COMP_LEGAL_NAME`, loads exactly 20 records, preserves source values, and opens the Search view.
 3. Attempting to load another dataset opens a replacement confirmation with a Cancel option.
-4. Unsupported files or missing required fields produce a plain-language error while preserving the current dataset.
+4. Unsupported files or missing required fields produce a plain-language error while preserving the current dataset; Return to Current Results makes that preservation directly verifiable.
 
 ### US4 — Search and Filter Declarations
 
@@ -17,7 +17,7 @@
 
 1. Entering a term and selecting **Search** shows matching records and a count.
 2. Selecting declaration type and 3GPP generation and applying filters shows exact matches.
-3. **Clear Filters** restores all 15 sample records.
+3. **Clear Filters** restores the entire currently loaded dataset: 15 sample records or 20 test-file records.
 4. A no-match search shows recovery actions: **Clear Filters** and **Browse All Records**.
 
 ### US6 — View Declaration Details
@@ -52,9 +52,9 @@
 
 ### Accuracy / Data Integrity
 
-**Requirement:** Required fields are validated before replacement; source values are displayed without mutation; known sample filters produce expected records; missing values display as “Not provided.”
+**Requirement:** Required fields are validated before replacement; every field in the 20-record test file is preserved exactly; at least the first 10 records have complete, unique detail identifiers; known filters produce expected records; and missing values display as “Not provided.”
 
-**Evidence:** Run `python3 -m unittest discover -s tests -v`, then demonstrate a valid load, a rejected invalid file, the `Specific + 5G` filter, and a record with an empty patent reference.
+**Evidence:** Run `python3 -m unittest discover -s tests -v`. Nine tests verify the schema, 15-record sample, exact values, 20-record fixture, first 10 detail identifiers, known filter counts, 1,000-record filtering, local server, and sample-file availability. Then demonstrate the valid 20-record load, rejected invalid file, `Specific + 5G` filter, and a record with an empty patent reference.
 
 ### Responsiveness
 
