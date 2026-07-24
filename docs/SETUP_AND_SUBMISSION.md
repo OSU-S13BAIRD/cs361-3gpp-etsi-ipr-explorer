@@ -32,15 +32,16 @@ Your default browser should open automatically. If it does not, open the localho
 Use the following checklist:
 
 1. Select **Use Sample Data** and verify that 15 records load.
-2. Return to Import and try to load data again; verify the replacement confirmation appears and Cancel preserves the current dataset.
-3. Search for `Nokia` and verify matching records appear.
-4. Set **Declaration type** to `Specific` and **3GPP generation** to `5G`, then select **Apply Filters**.
-5. Select **Clear Filters** and verify that all 15 records return.
-6. Search for `zzzz-no-match`; verify the No Results message and recovery buttons appear.
-7. Select **Browse All Records**.
-8. Open `IPR-2026-001`, expand **Show / Hide Advanced Fields**, and return to results.
-9. Open a record with no patent reference, such as `IPR-2026-007`, and verify that the missing value appears as **Not provided**.
-10. Demonstrate Help, Field Help, table-density toggle, Undo Last Action, breadcrumbs, Back buttons, and the replacement confirmation.
+2. Return to Import, choose `data/test_20_records.csv`, and select **Load File**. Verify that the replacement confirmation appears and **Cancel** preserves the current dataset.
+3. Load `data/test_20_records.csv` again, select **Replace Dataset**, and verify that exactly 20 records load.
+4. Return to Import, choose `data/invalid_missing_required.csv`, proceed through the replacement confirmation, and verify that the plain-language error appears without replacing the 20-record dataset. Select **Return to Current Results** to verify preservation.
+5. Search for `Nokia` and verify matching records appear.
+6. Set **Declaration type** to `Specific` and **3GPP generation** to `5G`, then select **Apply Filters**.
+7. Select **Clear Filters** and verify that all 20 records return.
+8. Search for `zzzz-no-match`; verify the No Results message and recovery buttons appear, then select **Browse All Records**.
+9. Open `IPR-2026-001`, expand **Show / Hide Advanced Fields**, and return to results with the prior search preserved.
+10. Open a record with no patent reference, such as `IPR-2026-007`, and verify that the missing value appears as **Not provided**.
+11. Demonstrate Help, Field Help, table-density toggle, Undo Last Action, breadcrumbs, Back buttons, keyboard alternatives, and the replacement confirmation.
 
 ## 4. Run the automated tests
 
@@ -50,16 +51,16 @@ Open a second Terminal window in the repository and run:
 python3 -m unittest discover -s tests -v
 ```
 
-All tests should report `ok`, followed by `OK`. Leave this completed test output available for the quality-attribute portion of the recording.
+All nine tests should report `ok`, followed by `OK`. Leave this completed test output available for the quality-attribute portion of the recording.
 
-## 5. Optional invalid-file demonstration
+## 5. Invalid-file demonstration
 
-To demonstrate required-field validation:
+Use this sequence to demonstrate required-field validation and preservation:
 
 1. In the app, return to Import.
 2. Choose `data/invalid_missing_required.csv`.
 3. Select **Load File**.
-4. Show the plain-language missing-field error and explain that the current dataset is preserved.
+4. Show the plain-language missing-field error, then select **Return to Current Results** to prove that the current dataset is preserved.
 
 ## 6. Create the required GitHub release
 
