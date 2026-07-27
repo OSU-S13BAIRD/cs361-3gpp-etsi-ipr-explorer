@@ -1,18 +1,27 @@
-# Milestone #1 — Version 1.0.0
+# Version 1.0.0
 
-This release contains the first working Main Program for the **3GPP ETSI IPR Submission Explorer**.
+Version 1.0.0 is the first working release of the **3GPP ETSI IPR Submission Explorer**.
 
-## Completed Sprint 1 user stories
+## Features
 
-- **US2 — Import ETSI Export File:** Load the included fictional sample dataset or a local ETSI-style CSV after validating required fields.
-- **US4 — Search and Filter Declarations:** Search supported fields, apply company/type/3GPP/project filters, clear filters, undo the last filter change, and recover from a no-results state.
-- **US6 — View Declaration Details:** Open a record from a row or button, review core and advanced fields, and return to the preserved result set.
+- Load the included fictional sample dataset or a local ETSI-style CSV file.
+- Validate required declaration-reference and company fields before replacing the active dataset.
+- Search supported fields and filter by company, declaration type, 3GPP generation, and project.
+- Clear filters, undo the last filter change, and recover from a no-results search.
+- Open core and advanced declaration details while preserving the prior search and filters.
+- Display missing source values as **Not provided** rather than generating replacement data.
 
-## Quality attributes
+## Usability and safeguards
 
-- **Inclusivity:** The UI demonstrates all eight Inclusivity Heuristics.
-- **Accuracy / Data Integrity:** Required columns are validated; a 20-record fixture and first 10 detail identifiers are test-checked; filters are read-only; values are displayed without mutation; and missing values appear as “Not provided.”
-- **Responsiveness:** The UI displays measured load/filter times and is designed for datasets of up to 1,000 records.
+- Local browser processing without uploading CSV files.
+- Read-only search and filtering that do not modify source data.
+- Replacement confirmation before an active dataset is changed.
+- Optional help, keyboard navigation, familiar controls, and multiple backtracking paths.
+- Support for CSV files containing up to 1,000 data rows.
+
+## Validation
+
+Nine automated tests cover schema validation, sample and test datasets, known source values, expected filter results, 1,000-record responsiveness, and local server behavior.
 
 ## Run
 
@@ -20,4 +29,4 @@ This release contains the first working Main Program for the **3GPP ETSI IPR Sub
 python3 app.py
 ```
 
-No third-party Python packages are required. Nine automated tests are included.
+Python 3.10 or newer and a modern browser are required. No third-party Python packages are needed. The included data is fictional, and application results are informational rather than legal conclusions.
