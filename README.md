@@ -14,7 +14,7 @@ The application runs as five independent processes and communicates through HTTP
 | Field Help & Source Warnings | Big Pool | 8103 | Field definitions and responsible-use warnings |
 | CSV Export | Big Pool | 8104 | Downloadable CSV generation |
 
-The Main Program does not import or directly call the microservice code. `web/app.js` uses `fetch()` to send requests to the independently running service endpoints.
+The Main Program does not import or directly call the microservice code. The browser client in `web/app_core.js`, `web/app_data.js`, and `web/app_views.js` uses `fetch()` to send requests to the independently running service endpoints.
 
 ## Run the complete system
 
