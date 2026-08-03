@@ -1,53 +1,66 @@
 # 3GPP ETSI IPR Submission Explorer
 
-A local browser-based application for importing, searching, filtering, and reviewing fictional ETSI-style IPR declaration data related to 3GPP standards.
+A local browser-based application that helps standards and intellectual-property professionals load, validate, search, review, and export fictional ETSI-style declaration records.
 
-## Version 1.0.0
+## Integrated architecture
 
-Version 1.0.0 provides a complete local review workflow:
+The application runs as five independent processes and communicates through HTTP requests and responses:
 
-- Load the included fictional sample dataset or a local CSV file.
-- Validate required declaration-reference and company fields before replacing the active dataset.
-- Search supported fields and filter by company, declaration type, 3GPP generation, and project.
-- Clear or undo filter changes and recover from a no-results search.
-- Open core and advanced declaration details while preserving the prior result set.
-- Use keyboard navigation, familiar controls, optional help, and backtracking throughout the workflow.
+| Program | Pool | Port | Feature |
+|---|---|---:|---|
+| 3GPP ETSI IPR Submission Explorer | Main Program | 8000 | User interface and declaration-review workflow |
+| ETSI Source Catalog | Small Pool | 8101 | Source options and source-selection guidance |
+| Dataset Validator & Summary | Big Pool | 8102 | Required-field validation and dataset metrics |
+| Field Help & Source Warnings | Big Pool | 8103 | Field definitions and responsible-use warnings |
+| CSV Export | Big Pool | 8104 | Downloadable CSV generation |
 
-## Run the application
+The Main Program does not import or directly call the microservice code. `web/app.js` uses `fetch()` to send requests to the independently running service endpoints.
 
-Requirements: Python 3.10 or newer and a modern browser. No third-party Python packages are required.
+## Run the complete system
 
-```bash
-git clone https://github.com/OSU-S13BAIRD/cs361-3gpp-etsi-ipr-explorer.git
-cd cs361-3gpp-etsi-ipr-explorer
-python3 app.py
-```
-
-The application opens at a localhost address such as `http://127.0.0.1:8000/`. Press `Ctrl+C` in Terminal to stop it.
-
-Alternative:
+Requirements: Python 3.10 or newer, Bash, `curl`, and a modern browser. No third-party Python packages are required.
 
 ```bash
-bash run_app.sh
+bash run_integrated_project.sh start
 ```
 
-## Run the tests
+For detached mode:
 
 ```bash
-python3 -m unittest discover -s tests -v
+bash run_integrated_project.sh start --detach
+bash run_integrated_project.sh status
 ```
 
-Nine automated tests validate the sample schema and record count, preserve known source values, verify the 20-record fixture and expected filter results, exercise a 1,000-record responsiveness check, and confirm that the local server serves the application and sample CSV.
+Open `http://127.0.0.1:8000/` if the browser does not open automatically.
 
-## CSV requirements
+Stop all five processes:
 
-Required fields:
+```bash
+bash run_integrated_project.sh stop
+```
 
-- `IPRD_REFERENCE`
-- `COMP_LEGAL_NAME`
+View logs:
 
-Recognized optional fields include `STANDARD`, `SPECIFICATION`, `PROJECT`, `DECLARATION_TYPE`, `3GPP_GENERATION`, `DECLARATION_DATE`, `PATENT_REFERENCE`, `LICENSING_COMMITMENT`, `STATUS`, and `NOTES`. Extra fields are preserved and displayed under Advanced Fields. The application accepts up to 1,000 data rows.
+```bash
+bash run_integrated_project.sh logs
+```
 
-## Privacy and limitations
+## Run tests
 
-CSV files are processed locally in the browser and are not uploaded by the application. Search and filtering are read-only and do not modify the source file. The included sample data is fictional, and application results are informational rather than legal conclusions.
+```bash
+bash run_integrated_project.sh test
+```
+
+The integration tests verify all four service APIs, the Main Program configuration, the CSV response, the absence of direct microservice imports, and the five-program launcher.
+
+## Data and privacy
+
+- The included data is fictional.
+- Local CSV records are sent only to microservices running on `127.0.0.1`.
+- Search and filtering are read-only.
+- Missing values are displayed as `Not provided`.
+- Results are informational and are not legal conclusions.
+
+## Integration documentation
+
+`docs/INTEGRATION_GUIDE.md` documents the five-process architecture and the HTTP request/response contracts.

@@ -3,34 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Import, search, filter, and review local ETSI-style IPR declaration data related to 3GPP standards.">
+  <meta name="description" content="Import, search, filter, review, and export fictional ETSI-style IPR declaration data through four independently running microservices.">
   <title>3GPP ETSI IPR Submission Explorer</title>
   <link rel="stylesheet" href="/web/styles.css">
-  <script src="/web/app.js" defer></script>
+  <script src="/web/app_core.js" defer></script>
+  <script src="/web/app_data.js" defer></script>
+  <script src="/web/app_views.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div>
-      <p class="eyebrow">CS361 Milestone #1</p>
+      <p class="eyebrow">Integrated data-review application</p>
       <h1>3GPP ETSI IPR Submission Explorer</h1>
-      <p class="tagline">Review declaration data without manually scanning a spreadsheet.</p>
+      <p class="tagline">Load, validate, search, review, and export declaration data without manually scanning a spreadsheet.</p>
     </div>
-    <button id="helpButton" class="secondary-button" type="button" aria-controls="globalHelp" aria-expanded="false">Help &amp; keyboard tips</button>
+    <div class="header-actions">
+      <button id="integrationButton" class="secondary-button" type="button" aria-controls="integrationPanel" aria-expanded="false">Integration Status</button>
+      <button id="helpButton" class="secondary-button" type="button" aria-controls="globalHelp" aria-expanded="false">Help &amp; Keyboard Tips</button>
+    </div>
   </header>
 
   <aside id="globalHelp" class="global-help" hidden>
     <h2>Quick help</h2>
     <p><strong>Keyboard:</strong> Tab moves between controls, Enter runs a search or opens a focused result, and Escape returns from a detail view.</p>
-    <p><strong>Privacy:</strong> Imported CSV files are processed locally in your browser. This Sprint 1 version does not upload data or call a remote service.</p>
-    <button id="closeHelpButton" class="text-button" type="button">Close help</button>
+    <p><strong>Privacy:</strong> Local CSV files are sent only to microservices running on this computer. Nothing is uploaded to a remote server.</p>
+    <button id="closeHelpButton" class="text-button" type="button">Close Help</button>
+  </aside>
+
+  <aside id="integrationPanel" class="integration-panel" hidden aria-labelledby="integrationHeading">
+    <div class="panel-heading">
+      <div>
+        <p class="section-label">Independent processes</p>
+        <h2 id="integrationHeading">Microservice Integration Status</h2>
+        <p>The Main Program communicates with each service through HTTP requests and responses. No service code is directly imported into the Main Program.</p>
+      </div>
+      <div class="action-row">
+        <button id="refreshIntegrationButton" class="secondary-button" type="button">Refresh Status</button>
+        <button id="closeIntegrationButton" class="text-button" type="button">Close</button>
+      </div>
+    </div>
+    <div id="serviceStatusGrid" class="service-status-grid"></div>
+    <details class="activity-log" open>
+      <summary>Latest request and response evidence</summary>
+      <ol id="integrationLog"></ol>
+    </details>
   </aside>
 
   <nav class="stepper" aria-label="Task progress">
     <ol>
-      <li id="stepImport" class="active" aria-current="step"><span>1</span> Load data</li>
-      <li id="stepSearch"><span>2</span> Search &amp; filter</li>
+      <li id="stepImport" class="active" aria-current="step"><span>1</span> Load &amp; validate</li>
+      <li id="stepSearch"><span>2</span> Search &amp; export</li>
       <li id="stepReview"><span>3</span> Review details</li>
     </ol>
   </nav>
@@ -40,19 +64,33 @@
       <div class="hero-grid">
         <div>
           <p class="section-label">Start here</p>
-          <h2 id="importHeading">Load an ETSI-style declaration dataset</h2>
-          <p class="benefit-callout"><strong>Benefit:</strong> Search and compare declaration records in seconds while preserving the source values for review.</p>
-          <p class="cost-callout"><strong>Cost and limits:</strong> No fee and no upload are required. Loading time depends on file size; this milestone accepts CSV files containing up to 1,000 records. Results are informational and are not a legal conclusion.</p>
+          <h2 id="importHeading">Choose and load an ETSI-style declaration dataset</h2>
+          <p class="benefit-callout"><strong>Value:</strong> The explorer helps standards and intellectual-property professionals find relevant declarations, understand source fields, and create a focused export in one guided workflow.</p>
+          <p class="cost-callout"><strong>Costs and limits:</strong> The application runs locally, supports up to 1,000 rows in the browser, and does not make legal conclusions about patent essentiality, validity, or ownership.</p>
         </div>
-        <div class="task-card" aria-label="Three-step task guide">
+        <div class="task-card" aria-label="Three-step workflow">
           <h3>Three-step workflow</h3>
           <ol>
-            <li>Load the included sample or choose a local CSV.</li>
-            <li>Search, filter, and verify the result count.</li>
-            <li>Open a declaration and review its full details.</li>
+            <li>Choose a source and load a CSV.</li>
+            <li>Validate, search, filter, and export records.</li>
+            <li>Open a declaration and review its fields.</li>
           </ol>
         </div>
       </div>
+
+      <section class="microservice-feature" aria-labelledby="sourceCatalogHeading">
+        <div class="feature-heading">
+          <div>
+            <span class="pool-badge small-pool">Small Pool microservice</span>
+            <h3 id="sourceCatalogHeading">ETSI Source Catalog</h3>
+          </div>
+          <span id="sourceCatalogState" class="service-pill checking">Checking</span>
+        </div>
+        <p>This feature is populated by an HTTP response from the independently running source-catalog process.</p>
+        <div id="sourceOptions" class="source-grid">
+          <p class="loading-copy">Requesting source options…</p>
+        </div>
+      </section>
 
       <div id="importStatus" class="status-message" role="status" aria-live="polite">No dataset is loaded.</div>
       <div id="importError" class="error-message" role="alert" hidden></div>
@@ -60,10 +98,10 @@
         <button id="resumeSearchButton" class="secondary-button" type="button">Return to Current Results</button>
       </div>
 
-      <div class="source-grid">
+      <div class="source-grid local-load-grid">
         <article class="source-card">
           <h3>Option A: Use Sample Data</h3>
-          <p>Loads 15 fictional, ETSI-style records so you can explore every Sprint 1 feature immediately.</p>
+          <p>Loads 15 fictional records and sends them to the Dataset Validator &amp; Summary microservice.</p>
           <button id="sampleButton" class="primary-button" type="button">Use Sample Data</button>
         </article>
 
@@ -76,26 +114,46 @@
         </article>
       </div>
 
-      <details class="help-panel">
-        <summary>What are GD and ISLD exports, and which fields are supported?</summary>
-        <div class="details-content">
-          <p>GD and ISLD are ETSI IPR declaration export categories. This milestone uses a simplified CSV structure for local review.</p>
-          <p>The explorer recognizes declaration reference, company, standard, specification, project, declaration type, declaration date, patent reference, licensing commitment, status, notes, and a 3GPP generation field. Additional CSV fields remain available in the declaration's advanced details.</p>
+      <section id="validatorSummaryCard" class="microservice-feature" hidden aria-labelledby="validatorHeading">
+        <div class="feature-heading">
+          <div>
+            <span class="pool-badge big-pool">Big Pool microservice 1</span>
+            <h3 id="validatorHeading">Dataset Validator &amp; Summary</h3>
+          </div>
+          <span id="validatorState" class="service-pill checking">Waiting</span>
         </div>
-      </details>
+        <p id="validatorSummary"></p>
+        <dl id="validatorMetrics" class="metric-grid"></dl>
+      </section>
+
+      <section class="microservice-feature" aria-labelledby="warningsHeading">
+        <div class="feature-heading">
+          <div>
+            <span class="pool-badge big-pool">Big Pool microservice 2</span>
+            <h3 id="warningsHeading">Field Help &amp; Source Warnings</h3>
+          </div>
+          <span id="fieldHelpState" class="service-pill checking">Checking</span>
+        </div>
+        <details>
+          <summary>Show field definitions and source-use warnings</summary>
+          <div id="fieldHelpContent" class="details-content">
+            <p class="loading-copy">Requesting field guidance…</p>
+          </div>
+        </details>
+      </section>
     </section>
 
     <section id="searchView" class="view" aria-labelledby="searchHeading" hidden>
       <div class="view-header">
         <div>
-          <p class="section-label">Loaded dataset</p>
-          <h2 id="searchHeading">Search and filter declarations</h2>
-          <p id="datasetSummary">Dataset summary will appear here.</p>
+          <p class="section-label">Validated dataset</p>
+          <h2 id="searchHeading">Search, filter, and export declarations</h2>
+          <p id="datasetSummary"></p>
         </div>
         <button id="backToImportButton" class="secondary-button" type="button">Back to Import</button>
       </div>
 
-      <p class="safety-note"><strong>Safe to explore:</strong> Searching and filtering are read-only. They do not delete or alter the loaded source data.</p>
+      <p class="safety-note"><strong>Safe to explore:</strong> Searching and filtering are read-only. They do not delete or alter loaded source values.</p>
 
       <form id="filterForm" class="filter-panel">
         <div class="search-row">
@@ -103,7 +161,7 @@
             <label for="searchInput">Keyword, company, declaration reference, standard, specification, project, or 3GPP field</label>
             <input id="searchInput" type="search" placeholder="Example: Nokia, 5G, TS 38.331, or IPR-2026-004" autocomplete="off">
           </div>
-          <button id="searchButton" class="primary-button" type="submit">Search</button>
+          <button class="primary-button" type="submit">Search</button>
         </div>
 
         <div class="filter-grid">
@@ -126,7 +184,7 @@
         </div>
 
         <div class="action-row">
-          <button id="applyFiltersButton" class="primary-button" type="submit">Apply Filters</button>
+          <button class="primary-button" type="submit">Apply Filters</button>
           <button id="clearFiltersButton" class="secondary-button" type="button">Clear Filters</button>
           <button id="undoButton" class="secondary-button" type="button" disabled>Undo Last Action</button>
           <label class="toggle-control" for="densityToggle">
@@ -136,17 +194,17 @@
         </div>
       </form>
 
-      <details class="help-panel compact">
-        <summary>Field Help</summary>
-        <div class="details-content">
-          <dl class="definition-grid">
-            <div><dt>Declaration reference</dt><dd>The source record identifier.</dd></div>
-            <div><dt>Company</dt><dd>The declarant's legal name.</dd></div>
-            <div><dt>Standard / specification</dt><dd>The referenced standards material.</dd></div>
-            <div><dt>3GPP generation</dt><dd>A simplified sample classification such as 4G, 5G, or 6G.</dd></div>
-          </dl>
+      <section class="microservice-feature export-feature" aria-labelledby="exportHeading">
+        <div>
+          <span class="pool-badge big-pool">Big Pool microservice 3</span>
+          <h3 id="exportHeading">CSV Export</h3>
+          <p>The Main Program sends the current filtered records in a JSON request and downloads the CSV response.</p>
         </div>
-      </details>
+        <div class="export-actions">
+          <button id="exportButton" class="primary-button" type="button">Export Filtered Results</button>
+          <span id="exportStatus" class="service-pill checking">Ready</span>
+        </div>
+      </section>
 
       <div class="results-toolbar">
         <p id="resultCount" role="status" aria-live="polite">0 results</p>
@@ -195,21 +253,22 @@
         <div>
           <p class="section-label">Selected declaration</p>
           <h2 id="detailHeading">Declaration details</h2>
-          <p><strong>Benefit:</strong> Review the complete selected record without losing your search or filters.</p>
+          <p><strong>Value:</strong> Review the complete selected record without losing the search and filters that found it.</p>
         </div>
         <button id="backToResultsButton" class="primary-button" type="button">Back to Results</button>
       </div>
 
-      <p class="cost-callout"><strong>Important:</strong> This view reproduces reporting data for exploration. It does not determine patent essentiality, validity, ownership, or legal status.</p>
+      <p class="cost-callout"><strong>Important:</strong> This view reproduces reporting data for exploration. It does not determine patent essentiality, validity, ownership, infringement, or legal status.</p>
 
       <div class="detail-layout">
         <aside class="review-checklist">
           <h3>Review checklist</h3>
           <ol>
             <li>Confirm the declaration reference and company.</li>
-            <li>Review standard, specification, project, and 3GPP fields.</li>
-            <li>Expand advanced fields only when more context is needed.</li>
+            <li>Review the standard, specification, project, and 3GPP fields.</li>
+            <li>Use the microservice-provided field guidance when interpretation is unclear.</li>
           </ol>
+          <div id="selectedFieldHelp" class="selected-field-help"></div>
         </aside>
 
         <article>
@@ -224,7 +283,7 @@
   </main>
 
   <footer>
-    <p>Milestone #1 • Local, read-only review tool • Sample data is fictional</p>
+    <p>Local Main Program • One Small Pool service • Three Big Pool services • HTTP request/response integration</p>
   </footer>
 
   <div id="confirmDialog" class="modal-backdrop" hidden>
