@@ -173,6 +173,15 @@ class FinalIntegrationTests(unittest.TestCase):
         self.assertIn('"/export"', javascript)
         self.assertIn('"/sources"', javascript)
 
+    def test_direct_app_launcher_can_start_all_microservices(self):
+        app_source = (ROOT / "app.py").read_text(encoding="utf-8")
+        run_app = (ROOT / "run_app.sh").read_text(encoding="utf-8")
+        launcher = (ROOT / "run_integrated_project.sh").read_text(encoding="utf-8")
+        self.assertIn("def start_microservices", app_source)
+        self.assertIn('"--no-services"', app_source)
+        self.assertIn("exec python3 app.py", run_app)
+        self.assertIn("app.py --no-browser --no-services", launcher)
+
     def test_launcher_starts_five_distinct_program_files(self):
         launcher = (ROOT / "run_integrated_project.sh").read_text(encoding="utf-8")
         expected = [
