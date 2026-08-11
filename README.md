@@ -20,6 +20,20 @@ The Main Program does not import or directly call the microservice code. The bro
 
 Requirements: Python 3.10 or newer, Bash, `curl`, and a modern browser. No third-party Python packages are required.
 
+The simplest command starts the Main Program and all four microservices automatically:
+
+```bash
+python3 app.py
+```
+
+The compatibility shortcut does the same thing:
+
+```bash
+bash run_app.sh
+```
+
+For the final demonstration, use the process launcher so the five PIDs are printed in a table:
+
 ```bash
 bash run_integrated_project.sh start
 ```
