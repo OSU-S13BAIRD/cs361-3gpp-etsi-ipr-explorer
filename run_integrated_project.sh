@@ -155,7 +155,7 @@ start_all() {
     "python3 services/csv_export_service.py --port 8104" \
     "http://127.0.0.1:8104/health"
   start_one "MAIN_PROGRAM" "3GPP ETSI IPR Submission Explorer" \
-    "python3 app.py --no-browser --port 8000" \
+    "python3 app.py --no-browser --no-services --port 8000" \
     "http://127.0.0.1:8000/health"
 
   trap 'stop_all' INT TERM
